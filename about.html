@@ -10,62 +10,66 @@
   <!-- End Google Tag Manager -->
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>About | Free Lancer Studios</title>
+  <title>About Our Orlando AI Consulting Studio | Free Lancer Studios</title>
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta name="description" content="Free Lancer Studios is a guild of practitioners who turn tangled operations into systems people can own: strategy, engineering and AI."/>
+  <meta name="description" content="Free Lancer Studios is an Orlando-based AI consulting and automation studio. We build the systems ourselves for small businesses in Florida and across the U.S."/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="/src/styles.css">
   <script type="module" src="/src/main.ts"></script>
   <script type="module" src="/src/neon.ts"></script>
+  <link rel="canonical" href="https://freelancerstudios.solutions/about.html"/>
+  <meta name="robots" content="index, follow, max-image-preview:large"/>
+  <meta name="geo.region" content="US-FL"/>
+  <meta name="geo.placename" content="Orlando, Florida"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="Free Lancer Studios"/>
+  <meta property="og:locale" content="en_US"/>
+  <meta property="og:url" content="https://freelancerstudios.solutions/about.html"/>
+  <meta property="og:title" content="About Our Orlando AI Consulting Studio | Free Lancer Studios"/>
+  <meta property="og:description" content="Free Lancer Studios is an Orlando-based AI consulting and automation studio. We build the systems ourselves for small businesses in Florida and across the U.S."/>
+  <meta property="og:image" content="https://freelancerstudios.solutions/icon-192.png"/>
+  <meta name="twitter:card" content="summary"/>
+  <meta name="twitter:title" content="About Our Orlando AI Consulting Studio | Free Lancer Studios"/>
+  <meta name="twitter:description" content="Free Lancer Studios is an Orlando-based AI consulting and automation studio. We build the systems ourselves for small businesses in Florida and across the U.S."/>
+  <meta name="twitter:image" content="https://freelancerstudios.solutions/icon-192.png"/>
 </head>
 <body class="inner-page">
   <!-- Google Tag Manager (noscript) -->
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5RTQPP44"
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
-  <!-- LEFT NAV: persistent on inner pages -->
-  <div id="rail-overlay" onclick="collapseRail()"></div>
-  <div id="icon-rail" class="visible">
-    <button class="rail-toggle" onclick="toggleRail()" title="Toggle menu" aria-label="Toggle navigation">
-      <svg class="icon-menu" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 4.5h14M2 9h14M2 13.5h14"/></svg>
-      <svg class="icon-close" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 4l10 10M14 4L4 14"/></svg>
-    </button>
-    <a class="rail-logo" href="index.html" title="Home">
-      <img src="fls-mark.webp" alt="Free Lancer Studios"/>
-      <div class="rail-brand-text">Free Lancer<br><span>Studios</span></div>
+  <!-- SITE NAV: shared on every page (styles: "Site nav" block in styles.css, logic: setupNav in src/main.ts) -->
+  <header class="fls-nav" id="fls-nav">
+    <a class="fls-nav-brand" href="index.html" aria-label="Free Lancer Studios home">
+      <img src="fls-mark.webp" alt="" width="34" height="34"/>
+      <span class="brand-name">Free Lancer <span>Studios</span></span>
     </a>
-    <ul class="rail-links">
-      <li><a class="rail-btn" href="index.html" id="rail-home">
-        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.5L9 2l7 6.5V16a.5.5 0 01-.5.5h-4v-4h-5v4h-4A.5.5 0 012 16V8.5z"/></svg>
-        <span class="rail-label">Home</span></a></li>
-      <li><div class="rail-divider"></div></li>
-      <li><span class="rail-section-label">Company</span></li>
-      <li><a class="rail-btn active" href="about.html" id="rail-about">
-        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="6" r="2.5"/><path d="M3.5 16c0-3.04 2.46-5.5 5.5-5.5s5.5 2.46 5.5 5.5"/></svg>
-        <span class="rail-label">About</span></a></li>
-      <li><a class="rail-btn" href="portfolio.html" id="rail-portfolio">
-        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="14" height="10" rx="1.5"/><path d="M6 5V4a1 1 0 011-1h4a1 1 0 011 1v1"/></svg>
-        <span class="rail-label">Portfolio</span></a></li>
-      <li><a class="rail-btn" href="services.html" id="rail-services">
-        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.5h14M2 9h10M2 13.5h7"/></svg>
-        <span class="rail-label">Services</span></a></li>
-      <li><div class="rail-divider"></div></li>
-      <li><span class="rail-section-label">Start</span></li>
-      <li><a class="rail-btn" href="start.html" id="rail-start">
-        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2l7 7-7 7M2 9h14"/></svg>
-        <span class="rail-label">Start a project</span></a></li>
-      <li><a class="rail-btn" href="contact.html" id="rail-contact">
-        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h14v12H2z"/><path d="M2 5l7 5 7-5"/></svg>
-        <span class="rail-label">Contact</span></a></li>
-    </ul>
-    <a href="start.html" class="rail-cta">
-      <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2l7 7-7 7M2 9h14"/></svg>
-      <span class="rail-cta-label">Start a project</span>
-    </a>
+    <nav class="fls-nav-links" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="about.html" aria-current="page">About</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="services.html">Services</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="fls-nav-end">
+      <a class="fls-nav-cta" href="start.html">Start a project</a>
+      <button class="fls-nav-toggle" type="button" aria-expanded="false" aria-controls="fls-menu" aria-label="Open menu" hidden><span></span><span></span></button>
+    </div>
+  </header>
+  <div class="fls-menu" id="fls-menu" hidden>
+    <nav class="fls-menu-links" aria-label="Mobile">
+      <a href="index.html" style="--i:0"><span class="fls-menu-n">01</span>Home</a>
+      <a href="about.html" style="--i:1" aria-current="page"><span class="fls-menu-n">02</span>About</a>
+      <a href="portfolio.html" style="--i:2"><span class="fls-menu-n">03</span>Portfolio</a>
+      <a href="services.html" style="--i:3"><span class="fls-menu-n">04</span>Services</a>
+      <a href="contact.html" style="--i:4"><span class="fls-menu-n">05</span>Contact</a>
+    </nav>
+    <a class="fls-nav-cta is-lg" href="start.html">Start a project</a>
+    <p class="fls-menu-foot">AI consulting &amp; automation · Orlando, FL · Serving clients nationwide</p>
   </div>
 
   <div class="nx-ambient" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -105,7 +109,7 @@
         </svg>
       </div>
       <div class="nx-hero-copy nx-reveal">
-        <p class="nx-eyebrow">About Free Lancer Studios</p>
+        <p class="nx-eyebrow">About Free Lancer Studios · Orlando, FL</p>
         <h1 class="nx-h1">Most technical problems are <span class="nx-glow">clarity problems.</span></h1>
         <p class="nx-sub">We’re a guild of practitioners who turn tangled operations into systems people can actually own — strategy, engineering and AI, from the first conversation to the handoff.</p>
         <div class="nx-btns">
@@ -276,6 +280,7 @@
 
   <footer class="nx-foot">
     <p>&copy; 2026 Free Lancer Studios L.L.C. <a href="privacy.html">Privacy policy</a></p>
+    <p class="nx-foot-loc">AI consulting &amp; automation for small businesses · Based in Orlando, FL · Serving Orange County, Central Florida, all of Florida and clients nationwide</p>
   </footer>
 </body>
 </html>

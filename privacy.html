@@ -15,6 +15,7 @@
     <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="stylesheet" href="/src/styles.css">
+    <script type="module" src="/src/main.ts"></script>
     <style>
         .legal-container {
             max-width: 800px;
@@ -49,12 +50,42 @@
         }
         .back-link:hover { text-decoration: underline; }
     </style>
+  <link rel="canonical" href="https://freelancerstudios.solutions/privacy.html"/>
 </head>
 <body class="inner-page">
   <!-- Google Tag Manager (noscript) -->
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5RTQPP44"
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
+  <!-- SITE NAV: shared on every page (styles: "Site nav" block in styles.css, logic: setupNav in src/main.ts) -->
+  <header class="fls-nav" id="fls-nav">
+    <a class="fls-nav-brand" href="index.html" aria-label="Free Lancer Studios home">
+      <img src="fls-mark.webp" alt="" width="34" height="34"/>
+      <span class="brand-name">Free Lancer <span>Studios</span></span>
+    </a>
+    <nav class="fls-nav-links" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="services.html">Services</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="fls-nav-end">
+      <a class="fls-nav-cta" href="start.html">Start a project</a>
+      <button class="fls-nav-toggle" type="button" aria-expanded="false" aria-controls="fls-menu" aria-label="Open menu" hidden><span></span><span></span></button>
+    </div>
+  </header>
+  <div class="fls-menu" id="fls-menu" hidden>
+    <nav class="fls-menu-links" aria-label="Mobile">
+      <a href="index.html" style="--i:0"><span class="fls-menu-n">01</span>Home</a>
+      <a href="about.html" style="--i:1"><span class="fls-menu-n">02</span>About</a>
+      <a href="portfolio.html" style="--i:2"><span class="fls-menu-n">03</span>Portfolio</a>
+      <a href="services.html" style="--i:3"><span class="fls-menu-n">04</span>Services</a>
+      <a href="contact.html" style="--i:4"><span class="fls-menu-n">05</span>Contact</a>
+    </nav>
+    <a class="fls-nav-cta is-lg" href="start.html">Start a project</a>
+    <p class="fls-menu-foot">AI consulting &amp; automation · Orlando, FL · Serving clients nationwide</p>
+  </div>
     <div class="legal-container">
         <a href="index.html" class="back-link">← Back to Home</a>
         <h1>Privacy policy</h1>

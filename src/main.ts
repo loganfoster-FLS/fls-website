@@ -20,19 +20,56 @@ function togglePhase(el: HTMLElement): void {
   if (!isOpen) el.classList.add('open')
 }
 
+// Legacy left rail (replaced by the shared site nav on 2026-12-08); kept null-safe for old markup.
 function toggleRail(): void {
-  const rail = document.getElementById('icon-rail') as HTMLElement
-  const overlay = document.getElementById('rail-overlay') as HTMLElement
-  const expanded = rail.classList.toggle('expanded')
-  overlay.classList.toggle('visible', expanded)
+  const rail = document.getElementById('icon-rail')
+  const expanded = rail?.classList.toggle('expanded') ?? false
+  document.getElementById('rail-overlay')?.classList.toggle('visible', expanded)
 }
 
 function collapseRail(): void {
-  const rail = document.getElementById('icon-rail') as HTMLElement
-  const overlay = document.getElementById('rail-overlay') as HTMLElement
-  rail.classList.remove('expanded')
-  overlay.classList.remove('visible')
+  document.getElementById('icon-rail')?.classList.remove('expanded')
+  document.getElementById('rail-overlay')?.classList.remove('visible')
 }
+
+// Shared site nav: glass bar that deepens on scroll + full-screen menu under 960px.
+function setupNav(): void {
+  const bar = document.getElementById('fls-nav')
+  const menu = document.getElementById('fls-menu')
+  const toggle = bar?.querySelector<HTMLButtonElement>('.fls-nav-toggle')
+  if (!bar || !menu || !toggle) return
+
+  bar.classList.add('has-js')
+  toggle.hidden = false
+
+  const onScroll = (): void => { bar.classList.toggle('is-scrolled', window.scrollY > 12) }
+  onScroll()
+  window.addEventListener('scroll', onScroll, { passive: true })
+
+  const setOpen = (open: boolean): void => {
+    toggle.setAttribute('aria-expanded', String(open))
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu')
+    document.documentElement.classList.toggle('fls-menu-open', open)
+    if (open) {
+      menu.hidden = false
+      requestAnimationFrame(() => menu.classList.add('is-open'))
+      menu.querySelector<HTMLElement>('a')?.focus({ preventScroll: true })
+    } else {
+      menu.classList.remove('is-open')
+      window.setTimeout(() => { if (!menu.classList.contains('is-open')) menu.hidden = true }, 300)
+    }
+  }
+
+  toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'))
+  menu.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) setOpen(false) })
+  document.addEventListener('keydown', (e: KeyboardEvent) => {
+    if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') { setOpen(false); toggle.focus() }
+  })
+  window.matchMedia('(min-width: 961px)').addEventListener('change', (mq) => { if (mq.matches) setOpen(false) })
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setupNav)
+else setupNav()
 
 function navigate(page: string): void {
   collapseRail()
@@ -53,16 +90,8 @@ function navigate(page: string): void {
 
   document.getElementById('top-nav')?.classList.toggle('hidden', !isHome)
 
-  const rail = document.getElementById('icon-rail') as HTMLElement
-  const app = document.getElementById('app') as HTMLElement
-
-  if (!isHome) {
-    rail.classList.add('visible')
-    app.classList.add('rail-shifted')
-  } else {
-    rail.classList.remove('visible')
-    app.classList.remove('rail-shifted')
-  }
+  document.getElementById('icon-rail')?.classList.toggle('visible', !isHome)
+  document.getElementById('app')?.classList.toggle('rail-shifted', !isHome)
 
   ;['about', 'portfolio', 'services'].forEach(p => {
     document.getElementById('rail-' + p)?.classList.toggle('active', p === page)

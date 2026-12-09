@@ -35,6 +35,21 @@ When in doubt, favor changes that improve clarity of the offer, credibility of t
 
 Newest first. Record notable content/structure changes here so the site's history stays legible.
 
+### 2026-12-08 — Services links to the live portals
+- The "A proposal built only for you" section (`#proposal`) ends with two link cards (`.nx-portals`) that open in a new tab: **proposals.freelancerstudios.solutions** (interactive proposals) and **projects.freelancerstudios.solutions** (client project dashboard; it lands on its sign-in page). Styles are in the "Services: live portal links" block at the end of `styles.css`.
+
+### 2026-12-08 — One shared site nav (rail removed)
+- Every page (including Privacy) now has the same fixed **glass top bar** (`<header class="fls-nav">`): logo + wordmark, Home · About · Portfolio · Services · Contact, and a glowing cyan→violet "Start a project" pill. The current page is marked with `aria-current="page"` (gold glow underline). The bar deepens and its brand-gradient hairline brightens once you scroll (`.is-scrolled`).
+- **Under 960px** the links fold into a full-screen menu (`#fls-menu`: numbered links, current page in gold, big CTA, location line) opened by `.fls-nav-toggle`; the CTA stays in the bar down to 340px and the wordmark hides under 560px. Logic is `setupNav()` in `src/main.ts` (Esc closes, menu closes on link tap or when widening past 960px, scroll lock while open). Without JS the toggle stays hidden and the links scroll sideways.
+- Replaced the old homepage `#top-nav` and the inner-page left icon rail (`#icon-rail`, which took ~60px of every phone screen). Inner pages now offset with `padding-top: var(--top-h)` instead of `padding-left`; `.nx-aside` sticks below the bar. The rail/top-nav CSS and `toggleRail` / `collapseRail` remain but are unused (made null-safe). Styles live in the "Site nav" block at the end of `styles.css`. The nav markup is duplicated per page: change all seven when editing it.
+
+### 2026-12-08 — Local SEO: AI consulting & automation, Orlando / Florida
+- **Keyword focus:** AI consulting + automation for small businesses (1–20 employees) growing into mid-size, in Orlando, Orange County, Central Florida and Florida. New `<title>` and meta description on every page lead with those terms (titles ≤ ~65 chars, descriptions ≤ ~165).
+- **Every page `<head>`** now ends with a `canonical` link (`.html` URLs, matching the sitemap); content pages also get `robots`, `geo.region` US-FL / `geo.placename` Orlando, Open Graph and Twitter tags (image is `/icon-192.png` until a 1200×630 share image exists). Add the same block to any new page.
+- **Structured data (JSON-LD):** `index.html` carries the `ProfessionalService` + `WebSite` graph (`@id` `/#business`: Orlando address locality, `areaServed` Orlando / Orange County / Central Florida / Florida, 1–20 employee `BusinessAudience`, the three tiers as an `OfferCatalog`). `services.html` has a `Service` that points at `/#business`. No street address, phone or coordinates are published; add them here only if FLS wants them public.
+- **Follow-up (same day): nationwide + migrations.** FLS also serves remote clients outside Florida (e.g. as far as Maine) and does hands-on Microsoft 365 → Google Workspace migrations. `areaServed` adds United States; the business graph and Services page gain a "Microsoft 365 to Google Workspace migration" service; Home/Services/About descriptions say "Orlando-based, serving clients nationwide" and stress that we implement, not just advise. The Services automation card lists migrations first; the footer line ends "and clients nationwide".
+- **Visible copy:** home eyebrow "AI consulting & automation · Orlando, Florida" and a home subhead about growing small businesses into mid-size ones; Services eyebrow "AI consulting & automation services"; About eyebrow adds "· Orlando, FL"; every neon footer gets a second line (`.nx-foot-loc`) naming Orlando, Orange County, Central Florida and Florida.
+
 ### 2026-11-20 — Sitemap + robots.txt
 - Added `public/sitemap.xml` (all 7 pages, `.html` URLs to match internal links, on `https://freelancerstudios.solutions`) and `public/robots.txt` (allow all, points to the sitemap). Both are hand-maintained: add any new page to the sitemap and bump `<lastmod>` when a page changes meaningfully.
 
