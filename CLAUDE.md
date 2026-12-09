@@ -35,6 +35,9 @@ When in doubt, favor changes that improve clarity of the offer, credibility of t
 
 Newest first. Record notable content/structure changes here so the site's history stays legible.
 
+### 2026-12-08 — Deploy workflow on Node 24
+- `.github/workflows/deploy.yml` builds with Node 24 and uses Node 24 actions: `checkout@v7`, `setup-node@v7`, `configure-pages@v6`, `upload-pages-artifact@v5`, `deploy-pages@v5` (clears GitHub's Node 20 deprecation warning).
+
 ### 2026-12-08 — Services links to the live portals
 - The "A proposal built only for you" section (`#proposal`) ends with two link cards (`.nx-portals`) that open in a new tab: **proposals.freelancerstudios.solutions** (interactive proposals) and **projects.freelancerstudios.solutions** (client project dashboard; it lands on its sign-in page). Styles are in the "Services: live portal links" block at the end of `styles.css`.
 
