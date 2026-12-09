@@ -39,7 +39,7 @@ Newest first. Record notable content/structure changes here so the site's histor
 - `.github/workflows/deploy.yml` builds with Node 24 and uses Node 24 actions: `checkout@v7`, `setup-node@v7`, `configure-pages@v6`, `upload-pages-artifact@v5`, `deploy-pages@v5` (clears GitHub's Node 20 deprecation warning).
 
 ### 2026-12-08 — Services links to the live portals
-- The "A proposal built only for you" section (`#proposal`) ends with two link cards (`.nx-portals`) that open in a new tab: **proposals.freelancerstudios.solutions** (interactive proposals) and **projects.freelancerstudios.solutions** (client project dashboard; it lands on its sign-in page). Styles are in the "Services: live portal links" block at the end of `styles.css`.
+- The "A proposal built only for you" section (`#proposal`) ends with two link cards (`.nx-portals`) that open in a new tab: **proposals.freelancerstudios.solutions/template-project** (the public sample proposal; the card still shows the bare domain) and **projects.freelancerstudios.solutions** (client project dashboard; it lands on its sign-in page). Styles are in the "Services: live portal links" block at the end of `styles.css`.
 
 ### 2026-12-08 — One shared site nav (rail removed)
 - Every page (including Privacy) now has the same fixed **glass top bar** (`<header class="fls-nav">`): logo + wordmark, Home · About · Portfolio · Services · Contact, and a glowing cyan→violet "Start a project" pill. The current page is marked with `aria-current="page"` (gold glow underline). The bar deepens and its brand-gradient hairline brightens once you scroll (`.is-scrolled`).
